@@ -1,0 +1,9 @@
+services:
+  vaanios:
+    build: .
+    container_name: vaanios-app
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+    restart: unless-stopped

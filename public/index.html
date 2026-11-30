@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VaaniOS v3.0 — Voice-First Phone OS for India</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="page-layout">
+    <!-- Realistic Elderly-First Mobile Phone Shell -->
+    <main class="phone-shell" id="phoneShell" aria-label="VaaniOS Phone Screen">
+      <header class="status-header">
+        <div class="clock-battery">
+          <span id="clockText" class="big-clock">12:00 PM</span>
+          <span id="batteryText" class="big-battery">Battery 84%</span>
+        </div>
+        <div class="status-pills" aria-label="Phone Status">
+          <span id="wifiPill" class="pill pill-on">Wi-Fi ON</span>
+          <span id="brightPill" class="pill">Bright 80%</span>
+          <span id="torchPill" class="pill">Torch OFF</span>
+        </div>
+      </header>
+
+      <div class="control-strip">
+        <label class="lang-picker">
+          <span>Bhasha:</span>
+          <select id="langSelect" aria-label="Spoken language">
+            <option value="hi-IN" selected>Hindi / Hinglish</option>
+            <option value="en-IN">Indian English</option>
+            <option value="kn-IN">Kannada</option>
+          </select>
+        </label>
+        <button id="ttsToggle" class="tts-btn" type="button" aria-pressed="true">Speaker: ON</button>
+      </div>
+
+      <section class="stage" id="stageHome">
+        <div class="top-row">
+          <span class="brand-badge">VaaniOS v3.0</span>
+          <span id="micStatusPill" class="mic-status-pill">Mic Ready</span>
+        </div>
+
+        <!-- Huge Accessible Green Mic Button + Smooth Voice Bars -->
+        <div class="mic-zone">
+          <button id="micButton" class="mic-button" type="button" aria-label="Tap to speak">
+            <svg class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+              <path d="M5 10a7 7 0 0 0 14 0"></path>
+              <line x1="12" y1="17" x2="12" y2="22"></line>
+              <line x1="8" y1="22" x2="16" y2="22"></line>
+            </svg>
+            <span id="micLabel" class="mic-label">Boliye (Tap to Speak)</span>
+          </button>
+
+          <div id="waveBars" class="wave-bars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span>
+          </div>
+        </div>
+
+        <!-- Built-in Wispr Flow / Quick Dictation Bar Inside Phone -->
+        <div class="phone-voice-input">
+          <input id="phoneInput" type="text" placeholder="Dictate via Wispr Flow or type here..." />
+          <button id="phoneSend" type="button">Go</button>
+        </div>
+
+        <!-- Live Streaming Transcript + 24px High-Contrast Reply -->
+        <div class="reply-card" id="replyCard" aria-live="polite">
+          <div id="heardLine" class="heard-line">Live Speech: <em>"Tap green mic and speak naturally"</em></div>
+          <h1 id="replyTitle" class="reply-title">Namaste! Main Vaani hoon.</h1>
+          <p id="replyBody" class="reply-body">Call, bank SMS, scam check, torch, alarm, dawai ya payment ke liye bas boliye.</p>
+        </div>
+      </section>
+
+      <!-- Confirmation Overlay (Green Haan / Red Nahi) -->
+      <section class="overlay-panel hidden" id="confirmPanel" aria-live="assertive">
+        <div class="overlay-tag">Suraksha Jaanch (Safety Check)</div>
+        <h2 id="confirmTitle" class="overlay-title">Confirm karein?</h2>
+        <p id="confirmBody" class="overlay-body"></p>
+        <div class="confirm-actions">
+          <button id="btnYes" class="action-yes" type="button">HAAN (Yes)</button>
+          <button id="btnNo" class="action-no" type="button">NAHI (No)</button>
+        </div>
+        <p class="voice-hint">Tap HAAN / NAHI or tap the mic to confirm by voice.</p>
+      </section>
+
+      <!-- Disambiguation Overlay (Max 2 Contact Cards) -->
+      <section class="overlay-panel hidden" id="disambiguatePanel" aria-live="assertive">
+        <div class="overlay-tag">Kisko Call Lagani Hai?</div>
+        <h2 class="overlay-title">Naam chunein</h2>
+        <div id="candidateCards" class="candidate-grid"></div>
+        <button id="btnCancelPick" class="cancel-small" type="button">Wapas Jayein (Cancel)</button>
+      </section>
+
+      <!-- 4-Button Visual Fallback Overlay -->
+      <section class="overlay-panel hidden" id="fallbackPanel" aria-live="assertive">
+        <div class="overlay-tag">Aasaan Shortcut Buttons</div>
+        <h2 class="overlay-title">Aap kya karna chahte hain?</h2>
+        <div class="fallback-grid">
+          <button class="fallback-btn" data-cmd="Beta ko WhatsApp video call lagao" type="button">Call Lagayein</button>
+          <button class="fallback-btn" data-cmd="Aakhri bank SMS padh ke sunao" type="button">Bank SMS</button>
+          <button class="fallback-btn" data-cmd="Naya SMS safe hai kya" type="button">Scam Check</button>
+          <button class="fallback-btn" data-cmd="Dawai ka time batao" type="button">Dawai Time</button>
+        </div>
+        <button id="btnCloseFallback" class="cancel-small" type="button">Mic Par Wapas Jayein</button>
+      </section>
+
+      <!-- Success Checkmark Toast (3 seconds) -->
+      <section class="success-banner hidden" id="successBanner" aria-live="assertive">
+        <div class="check-circle">✓</div>
+        <h2 id="successTitle">Ho gaya!</h2>
+        <p id="successBody"></p>
+      </section>
+    </main>
+
+    <!-- Pro Judge & Live Telemetry Console -->
+    <aside class="demo-sidebar" aria-label="Voice Demo & Telemetry">
+      <div class="sidebar-header">
+        <div>
+          <h2>VaaniOS Live Voice Console</h2>
+          <p class="sub-line">Multi-Script Indic NLU • Conflict-Free Chrome Mic</p>
+        </div>
+        <span id="engineBadge" class="engine-badge">Zero-Key Engine</span>
+      </div>
+
+      <div id="micDiagBox" class="diag-box">
+        <strong>Mic Ready:</strong> Tap the green mic in Chrome/Edge and speak in Hindi, Hinglish, Kannada, or English—or dictate with <strong>Wispr Flow</strong> directly into the phone bar!
+      </div>
+
+      <div class="sample-group">
+        <h3>1. Core Everyday Voice Flows</h3>
+        <button class="sample-btn" data-cmd="Beta ko WhatsApp video call lagao" type="button">Call Disambiguation: "Beta ko WhatsApp video call lagao"</button>
+        <button class="sample-btn" data-cmd="Ramesh ko 500 rupaye bhejne hain" type="button">UPI Safety Guard: "Ramesh ko 500 rupaye bhejne hain"</button>
+        <button class="sample-btn danger" data-cmd="Naya SMS safe hai kya" type="button">Scam-SMS Shield: "Naya SMS safe hai kya?"</button>
+        <button class="sample-btn" data-cmd="Aakhri bank SMS padh ke sunao" type="button">Bank SMS Reader: "Aakhri bank SMS padh ke sunao"</button>
+        <button class="sample-btn" data-cmd="Dawai ka time batao" type="button">Medicine Reminder: "Dawai ka time batao"</button>
+        <button class="sample-btn" data-cmd="Torch chalu karo" type="button">Device Control: "Torch chalu karo" / "Brightness kam karo"</button>
+      </div>
+
+      <div class="sample-group">
+        <h3>2. Indian Real-World Robustness</h3>
+        <button class="sample-btn warn" data-cmd="[noise]" data-noise="high" type="button">Simulate Background Noise (TV / Traffic)</button>
+        <button class="sample-btn warn" data-cmd="Bhatsapp pe Doctor saab ko call lagao" type="button">Accent Test: "Bhatsapp pe Doctor saab ko call"</button>
+        <button class="sample-btn warn" data-cmd="Maga ge call maadu" type="button">Kannada Test: "Maga ge call maadu"</button>
+        <button class="sample-btn warn" data-cmd="xyz random unclear words" type="button">Trigger 4-Button Fallback (Click 2x)</button>
+      </div>
+
+      <div class="telemetry-grid">
+        <div class="telemetry-card">
+          <h3>Live NLU Pipeline Output</h3>
+          <pre id="nluDebug">Waiting for voice input...</pre>
+        </div>
+        <div class="telemetry-card">
+          <h3>Recent Phone Actions</h3>
+          <ul id="activityLog"></ul>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

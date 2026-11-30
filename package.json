@@ -1,0 +1,13 @@
+{
+  "name": "vaanios-voice-launcher",
+  "version": "3.0.0",
+  "description": "VaaniOS v3.0 - Voice-first phone OS for elderly and non-English smartphone users in India (Scaler x Wispr Round 2)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}
